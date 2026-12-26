@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: northdesk-itsm
+    runtime: docker
+    plan: free
+    dockerfilePath: ./deploy/Dockerfile
+    dockerContext: .
+    healthCheckPath: /up
+    envVars:
+      - key: APP_KEY
+        generateValue: true
+      - key: APP_TIMEZONE
+        value: Africa/Casablanca
+      # Set DEMO_USER_PASSWORD in the Render dashboard (never commit it):
+      # it becomes the password for every seeded demo account.
+      - key: DEMO_USER_PASSWORD
+        sync: false

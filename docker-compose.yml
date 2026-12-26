@@ -1,0 +1,112 @@
+name: northdesk-itsm
+
+services:
+  mysql:
+    image: mysql:8.4
+    command: --default-authentication-plugin=mysql_native_password
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE:-northdesk}
+      MYSQL_USER: ${DB_USERNAME:-northdesk}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-northdesk_secret}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root_secret}
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p${DB_ROOT_PASSWORD:-root_secret}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  mailhog:
+    image: mailhog/mailhog:latest
+    ports:
+      - "${MAILHOG_UI_PORT:-8025}:8025"
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    image: northdesk-backend
+    environment: &backend-env
+      APP_NAME: "NorthDesk ITSM"
+      APP_ENV: ${APP_ENV:-local}
+      APP_DEBUG: ${APP_DEBUG:-true}
+      APP_URL: http://localhost:${APP_PORT:-8080}
+      APP_TIMEZONE: ${APP_TIMEZONE:-Africa/Casablanca}
+      DB_CONNECTION: mysql
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_DATABASE: ${DB_DATABASE:-northdesk}
+      DB_USERNAME: ${DB_USERNAME:-northdesk}
+      DB_PASSWORD: ${DB_PASSWORD:-northdesk_secret}
+      CACHE_STORE: redis
+      QUEUE_CONNECTION: redis
+      SESSION_DRIVER: redis
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      MAIL_MAILER: smtp
+      MAIL_HOST: mailhog
+      MAIL_PORT: 1025
+      MAIL_FROM_ADDRESS: ${MAIL_FROM_ADDRESS:-noreply@northdesk.local}
+      MAIL_FROM_NAME: "NorthDesk ITSM"
+      SANCTUM_STATEFUL_DOMAINS: localhost:${APP_PORT:-8080}
+    volumes:
+      - backend-storage:/var/www/html/storage
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  queue:
+    image: northdesk-backend
+    command: ["php", "artisan", "queue:work", "--tries=3", "--timeout=90"]
+    environment: *backend-env
+    volumes:
+      - backend-storage:/var/www/html/storage
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  scheduler:
+    image: northdesk-backend
+    command: ["php", "artisan", "schedule:work"]
+    environment: *backend-env
+    volumes:
+      - backend-storage:/var/www/html/storage
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  nginx:
+    build:
+      context: .
+      dockerfile: docker/nginx/Dockerfile
+      args:
+        VITE_API_URL: /api
+        VITE_DEMO_MODE: "false"
+    ports:
+      - "${APP_PORT:-8080}:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  mysql-data:
+  redis-data:
+  backend-storage:

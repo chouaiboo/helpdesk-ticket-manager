@@ -1,0 +1,731 @@
+[2026-12-25 21:04:22] production.ERROR: SQLSTATE[HY000] [2002] Connection refused (Connection: mysql, SQL: select exists (select 1 from information_schema.tables where table_schema = 'northdesk' and table_name = 'migrations' and table_type in ('BASE TABLE', 'SYSTEM VERSIONED')) as `exists`) {"exception":"[object] (Illuminate\\Database\\QueryException(code: 2002): SQLSTATE[HY000] [2002] Connection refused (Connection: mysql, SQL: select exists (select 1 from information_schema.tables where table_schema = 'northdesk' and table_name = 'migrations' and table_type in ('BASE TABLE', 'SYSTEM VERSIONED')) as `exists`) at /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php:825)
+[stacktrace]
+#0 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php(979): Illuminate\\Database\\Connection->runQueryCallback()
+#1 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php(958): Illuminate\\Database\\Connection->tryAgainIfCausedByLostConnection()
+#2 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php(781): Illuminate\\Database\\Connection->handleQueryException()
+#3 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php(398): Illuminate\\Database\\Connection->run()
+#4 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php(344): Illuminate\\Database\\Connection->select()
+#5 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php(361): Illuminate\\Database\\Connection->selectOne()
+#6 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Database/Schema/MySqlBuilder.php(45): Illuminate\\Database\\Connection->scalar()
+#7 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Database/Migrations/DatabaseMigrationRepository.php(184): Illuminate\\Database\\Schema\\MySqlBuilder->hasTable()
+#8 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(742): Illuminate\\Database\\Migrations\\DatabaseMigrationRepository->repositoryExists()
+#9 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/FreshCommand.php(68): Illuminate\\Database\\Migrations\\Migrator->repositoryExists()
+#10 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(658): Illuminate\\Database\\Console\\Migrations\\FreshCommand->Illuminate\\Database\\Console\\Migrations\\{closure}()
+#11 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/FreshCommand.php(67): Illuminate\\Database\\Migrations\\Migrator->usingConnection()
+#12 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): Illuminate\\Database\\Console\\Migrations\\FreshCommand->handle()
+#13 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Container/Util.php(43): Illuminate\\Container\\BoundMethod::Illuminate\\Container\\{closure}()
+#14 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(95): Illuminate\\Container\\Util::unwrapIfClosure()
+#15 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(35): Illuminate\\Container\\BoundMethod::callBoundMethod()
+#16 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Container/Container.php(696): Illuminate\\Container\\BoundMethod::call()
+#17 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Console/Command.php(213): Illuminate\\Container\\Container->call()
+#18 /home/hatch/workspace/itsm-platform/backend/vendor/symfony/console/Command/Command.php(341): Illuminate\\Console\\Command->execute()
+#19 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Console/Command.php(182): Symfony\\Component\\Console\\Command\\Command->run()
+#20 /home/hatch/workspace/itsm-platform/backend/vendor/symfony/console/Application.php(1127): Illuminate\\Console\\Command->run()
+#21 /home/hatch/workspace/itsm-platform/backend/vendor/symfony/console/Application.php(357): Symfony\\Component\\Console\\Application->doRunCommand()
+#22 /home/hatch/workspace/itsm-platform/backend/vendor/symfony/console/Application.php(196): Symfony\\Component\\Console\\Application->doRun()
+#23 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(202): Symfony\\Component\\Console\\Application->run()
+#24 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1235): Illuminate\\Foundation\\Console\\Kernel->handle()
+#25 /home/hatch/workspace/itsm-platform/backend/artisan(6): Illuminate\\Foundation\\Application->handleCommand()
+#26 {main}
+
+[previous exception] [object] (PDOException(code: 2002): SQLSTATE[HY000] [2002] Connection refused at /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php:66)
+[stacktrace]
+#0 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(66): PDO->__construct()
+#1 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(85): Illuminate\\Database\\Connectors\\Connector->createPdoConnection()
+#2 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Database/Connectors/Connector.php(48): Illuminate\\Database\\Connectors\\Connector->tryAgainIfCausedByLostConnection()
+#3 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Database/Connectors/MySqlConnector.php(24): Illuminate\\Database\\Connectors\\Connector->createConnection()
+#4 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Database/Connectors/ConnectionFactory.php(185): Illuminate\\Database\\Connectors\\MySqlConnector->connect()
+#5 [internal function]: Illuminate\\Database\\Connectors\\ConnectionFactory->Illuminate\\Database\\Connectors\\{closure}()
+#6 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php(1231): call_user_func()
+#7 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php(1267): Illuminate\\Database\\Connection->getPdo()
+#8 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php(512): Illuminate\\Database\\Connection->getReadPdo()
+#9 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php(407): Illuminate\\Database\\Connection->getPdoForSelect()
+#10 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php(812): Illuminate\\Database\\Connection->Illuminate\\Database\\{closure}()
+#11 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php(979): Illuminate\\Database\\Connection->runQueryCallback()
+#12 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php(958): Illuminate\\Database\\Connection->tryAgainIfCausedByLostConnection()
+#13 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php(781): Illuminate\\Database\\Connection->handleQueryException()
+#14 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php(398): Illuminate\\Database\\Connection->run()
+#15 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php(344): Illuminate\\Database\\Connection->select()
+#16 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Database/Connection.php(361): Illuminate\\Database\\Connection->selectOne()
+#17 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Database/Schema/MySqlBuilder.php(45): Illuminate\\Database\\Connection->scalar()
+#18 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Database/Migrations/DatabaseMigrationRepository.php(184): Illuminate\\Database\\Schema\\MySqlBuilder->hasTable()
+#19 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(742): Illuminate\\Database\\Migrations\\DatabaseMigrationRepository->repositoryExists()
+#20 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/FreshCommand.php(68): Illuminate\\Database\\Migrations\\Migrator->repositoryExists()
+#21 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(658): Illuminate\\Database\\Console\\Migrations\\FreshCommand->Illuminate\\Database\\Console\\Migrations\\{closure}()
+#22 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/FreshCommand.php(67): Illuminate\\Database\\Migrations\\Migrator->usingConnection()
+#23 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): Illuminate\\Database\\Console\\Migrations\\FreshCommand->handle()
+#24 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Container/Util.php(43): Illuminate\\Container\\BoundMethod::Illuminate\\Container\\{closure}()
+#25 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(95): Illuminate\\Container\\Util::unwrapIfClosure()
+#26 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(35): Illuminate\\Container\\BoundMethod::callBoundMethod()
+#27 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Container/Container.php(696): Illuminate\\Container\\BoundMethod::call()
+#28 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Console/Command.php(213): Illuminate\\Container\\Container->call()
+#29 /home/hatch/workspace/itsm-platform/backend/vendor/symfony/console/Command/Command.php(341): Illuminate\\Console\\Command->execute()
+#30 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Console/Command.php(182): Symfony\\Component\\Console\\Command\\Command->run()
+#31 /home/hatch/workspace/itsm-platform/backend/vendor/symfony/console/Application.php(1127): Illuminate\\Console\\Command->run()
+#32 /home/hatch/workspace/itsm-platform/backend/vendor/symfony/console/Application.php(357): Symfony\\Component\\Console\\Application->doRunCommand()
+#33 /home/hatch/workspace/itsm-platform/backend/vendor/symfony/console/Application.php(196): Symfony\\Component\\Console\\Application->doRun()
+#34 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(202): Symfony\\Component\\Console\\Application->run()
+#35 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1235): Illuminate\\Foundation\\Console\\Kernel->handle()
+#36 /home/hatch/workspace/itsm-platform/backend/artisan(6): Illuminate\\Foundation\\Application->handleCommand()
+#37 {main}
+"} 
+[2026-12-25 21:04:26] production.ERROR: Class "Redis" not found {"exception":"[object] (Error(code: 0): Class \"Redis\" not found at /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Redis/Connectors/PhpRedisConnector.php:79)
+[stacktrace]
+#0 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Redis/Connectors/PhpRedisConnector.php(33): Illuminate\\Redis\\Connectors\\PhpRedisConnector->createClient()
+#1 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Redis/Connectors/PhpRedisConnector.php(38): Illuminate\\Redis\\Connectors\\PhpRedisConnector->Illuminate\\Redis\\Connectors\\{closure}()
+#2 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Redis/RedisManager.php(110): Illuminate\\Redis\\Connectors\\PhpRedisConnector->connect()
+#3 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Redis/RedisManager.php(91): Illuminate\\Redis\\RedisManager->resolve()
+#4 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Cache/RedisStore.php(357): Illuminate\\Redis\\RedisManager->connection()
+#5 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Cache/RateLimiter.php(304): Illuminate\\Cache\\RedisStore->connection()
+#6 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Cache/RateLimiter.php(207): Illuminate\\Cache\\RateLimiter->withoutSerializationOrCompression()
+#7 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Cache/RateLimiter.php(130): Illuminate\\Cache\\RateLimiter->attempts()
+#8 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Middleware/ThrottleRequests.php(154): Illuminate\\Cache\\RateLimiter->tooManyAttempts()
+#9 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Middleware/ThrottleRequests.php(127): Illuminate\\Routing\\Middleware\\ThrottleRequests->handleRequest()
+#10 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Middleware/ThrottleRequests.php(89): Illuminate\\Routing\\Middleware\\ThrottleRequests->handleRequestUsingNamedLimiter()
+#11 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Routing\\Middleware\\ThrottleRequests->handle()
+#12 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(127): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#13 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Router.php(807): Illuminate\\Pipeline\\Pipeline->then()
+#14 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Router.php(786): Illuminate\\Routing\\Router->runRouteWithinStack()
+#15 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Router.php(750): Illuminate\\Routing\\Router->runRoute()
+#16 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Router.php(739): Illuminate\\Routing\\Router->dispatchToRoute()
+#17 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(201): Illuminate\\Routing\\Router->dispatch()
+#18 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(170): Illuminate\\Foundation\\Http\\Kernel->Illuminate\\Foundation\\Http\\{closure}()
+#19 /home/hatch/workspace/itsm-platform/backend/app/Http/Middleware/SecurityHeaders.php(8): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#20 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): App\\Http\\Middleware\\SecurityHeaders->handle()
+#21 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php(21): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#22 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/ConvertEmptyStringsToNull.php(31): Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest->handle()
+#23 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Foundation\\Http\\Middleware\\ConvertEmptyStringsToNull->handle()
+#24 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php(21): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#25 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TrimStrings.php(51): Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest->handle()
+#26 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Foundation\\Http\\Middleware\\TrimStrings->handle()
+#27 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePostSize.php(27): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#28 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Http\\Middleware\\ValidatePostSize->handle()
+#29 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestsDuringMaintenance.php(110): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#30 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Foundation\\Http\\Middleware\\PreventRequestsDuringMaintenance->handle()
+#31 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Http/Middleware/HandleCors.php(62): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#32 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Http\\Middleware\\HandleCors->handle()
+#33 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Http/Middleware/TrustProxies.php(58): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#34 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Http\\Middleware\\TrustProxies->handle()
+#35 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/InvokeDeferredCallbacks.php(22): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#36 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Foundation\\Http\\Middleware\\InvokeDeferredCallbacks->handle()
+#37 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(127): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#38 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(176): Illuminate\\Pipeline\\Pipeline->then()
+#39 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(145): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter()
+#40 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1220): Illuminate\\Foundation\\Http\\Kernel->handle()
+#41 /home/hatch/workspace/itsm-platform/backend/public/index.php(9): Illuminate\\Foundation\\Application->handleRequest()
+#42 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php(23): require_once('...')
+#43 {main}
+"} 
+[2026-12-25 21:04:26] production.ERROR: Class "Redis" not found {"exception":"[object] (Error(code: 0): Class \"Redis\" not found at /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Redis/Connectors/PhpRedisConnector.php:79)
+[stacktrace]
+#0 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Redis/Connectors/PhpRedisConnector.php(33): Illuminate\\Redis\\Connectors\\PhpRedisConnector->createClient()
+#1 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Redis/Connectors/PhpRedisConnector.php(38): Illuminate\\Redis\\Connectors\\PhpRedisConnector->Illuminate\\Redis\\Connectors\\{closure}()
+#2 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Redis/RedisManager.php(110): Illuminate\\Redis\\Connectors\\PhpRedisConnector->connect()
+#3 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Redis/RedisManager.php(91): Illuminate\\Redis\\RedisManager->resolve()
+#4 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Cache/RedisStore.php(357): Illuminate\\Redis\\RedisManager->connection()
+#5 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Cache/RateLimiter.php(304): Illuminate\\Cache\\RedisStore->connection()
+#6 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Cache/RateLimiter.php(207): Illuminate\\Cache\\RateLimiter->withoutSerializationOrCompression()
+#7 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Cache/RateLimiter.php(130): Illuminate\\Cache\\RateLimiter->attempts()
+#8 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Middleware/ThrottleRequests.php(154): Illuminate\\Cache\\RateLimiter->tooManyAttempts()
+#9 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Middleware/ThrottleRequests.php(127): Illuminate\\Routing\\Middleware\\ThrottleRequests->handleRequest()
+#10 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Middleware/ThrottleRequests.php(89): Illuminate\\Routing\\Middleware\\ThrottleRequests->handleRequestUsingNamedLimiter()
+#11 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Routing\\Middleware\\ThrottleRequests->handle()
+#12 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(127): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#13 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Router.php(807): Illuminate\\Pipeline\\Pipeline->then()
+#14 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Router.php(786): Illuminate\\Routing\\Router->runRouteWithinStack()
+#15 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Router.php(750): Illuminate\\Routing\\Router->runRoute()
+#16 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Router.php(739): Illuminate\\Routing\\Router->dispatchToRoute()
+#17 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(201): Illuminate\\Routing\\Router->dispatch()
+#18 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(170): Illuminate\\Foundation\\Http\\Kernel->Illuminate\\Foundation\\Http\\{closure}()
+#19 /home/hatch/workspace/itsm-platform/backend/app/Http/Middleware/SecurityHeaders.php(8): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#20 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): App\\Http\\Middleware\\SecurityHeaders->handle()
+#21 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php(21): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#22 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/ConvertEmptyStringsToNull.php(31): Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest->handle()
+#23 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Foundation\\Http\\Middleware\\ConvertEmptyStringsToNull->handle()
+#24 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php(21): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#25 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TrimStrings.php(51): Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest->handle()
+#26 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Foundation\\Http\\Middleware\\TrimStrings->handle()
+#27 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePostSize.php(27): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#28 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Http\\Middleware\\ValidatePostSize->handle()
+#29 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestsDuringMaintenance.php(110): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#30 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Foundation\\Http\\Middleware\\PreventRequestsDuringMaintenance->handle()
+#31 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Http/Middleware/HandleCors.php(62): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#32 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Http\\Middleware\\HandleCors->handle()
+#33 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Http/Middleware/TrustProxies.php(58): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#34 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Http\\Middleware\\TrustProxies->handle()
+#35 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/InvokeDeferredCallbacks.php(22): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#36 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Foundation\\Http\\Middleware\\InvokeDeferredCallbacks->handle()
+#37 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(127): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#38 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(176): Illuminate\\Pipeline\\Pipeline->then()
+#39 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(145): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter()
+#40 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1220): Illuminate\\Foundation\\Http\\Kernel->handle()
+#41 /home/hatch/workspace/itsm-platform/backend/public/index.php(9): Illuminate\\Foundation\\Application->handleRequest()
+#42 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php(23): require_once('...')
+#43 {main}
+"} 
+[2026-12-25 21:04:26] production.ERROR: Class "Redis" not found {"exception":"[object] (Error(code: 0): Class \"Redis\" not found at /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Redis/Connectors/PhpRedisConnector.php:79)
+[stacktrace]
+#0 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Redis/Connectors/PhpRedisConnector.php(33): Illuminate\\Redis\\Connectors\\PhpRedisConnector->createClient()
+#1 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Redis/Connectors/PhpRedisConnector.php(38): Illuminate\\Redis\\Connectors\\PhpRedisConnector->Illuminate\\Redis\\Connectors\\{closure}()
+#2 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Redis/RedisManager.php(110): Illuminate\\Redis\\Connectors\\PhpRedisConnector->connect()
+#3 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Redis/RedisManager.php(91): Illuminate\\Redis\\RedisManager->resolve()
+#4 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Cache/RedisStore.php(357): Illuminate\\Redis\\RedisManager->connection()
+#5 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Cache/RateLimiter.php(304): Illuminate\\Cache\\RedisStore->connection()
+#6 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Cache/RateLimiter.php(207): Illuminate\\Cache\\RateLimiter->withoutSerializationOrCompression()
+#7 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Cache/RateLimiter.php(130): Illuminate\\Cache\\RateLimiter->attempts()
+#8 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Middleware/ThrottleRequests.php(154): Illuminate\\Cache\\RateLimiter->tooManyAttempts()
+#9 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Middleware/ThrottleRequests.php(127): Illuminate\\Routing\\Middleware\\ThrottleRequests->handleRequest()
+#10 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Middleware/ThrottleRequests.php(89): Illuminate\\Routing\\Middleware\\ThrottleRequests->handleRequestUsingNamedLimiter()
+#11 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Routing\\Middleware\\ThrottleRequests->handle()
+#12 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(127): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#13 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Router.php(807): Illuminate\\Pipeline\\Pipeline->then()
+#14 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Router.php(786): Illuminate\\Routing\\Router->runRouteWithinStack()
+#15 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Router.php(750): Illuminate\\Routing\\Router->runRoute()
+#16 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Router.php(739): Illuminate\\Routing\\Router->dispatchToRoute()
+#17 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(201): Illuminate\\Routing\\Router->dispatch()
+#18 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(170): Illuminate\\Foundation\\Http\\Kernel->Illuminate\\Foundation\\Http\\{closure}()
+#19 /home/hatch/workspace/itsm-platform/backend/app/Http/Middleware/SecurityHeaders.php(8): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#20 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): App\\Http\\Middleware\\SecurityHeaders->handle()
+#21 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php(21): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#22 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/ConvertEmptyStringsToNull.php(31): Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest->handle()
+#23 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Foundation\\Http\\Middleware\\ConvertEmptyStringsToNull->handle()
+#24 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php(21): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#25 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TrimStrings.php(51): Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest->handle()
+#26 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Foundation\\Http\\Middleware\\TrimStrings->handle()
+#27 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePostSize.php(27): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#28 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Http\\Middleware\\ValidatePostSize->handle()
+#29 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestsDuringMaintenance.php(110): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#30 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Foundation\\Http\\Middleware\\PreventRequestsDuringMaintenance->handle()
+#31 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Http/Middleware/HandleCors.php(62): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#32 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Http\\Middleware\\HandleCors->handle()
+#33 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Http/Middleware/TrustProxies.php(58): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#34 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Http\\Middleware\\TrustProxies->handle()
+#35 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/InvokeDeferredCallbacks.php(22): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#36 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Foundation\\Http\\Middleware\\InvokeDeferredCallbacks->handle()
+#37 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(127): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#38 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(176): Illuminate\\Pipeline\\Pipeline->then()
+#39 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(145): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter()
+#40 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1220): Illuminate\\Foundation\\Http\\Kernel->handle()
+#41 /home/hatch/workspace/itsm-platform/backend/public/index.php(9): Illuminate\\Foundation\\Application->handleRequest()
+#42 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php(23): require_once('...')
+#43 {main}
+"} 
+[2026-12-25 21:04:26] production.ERROR: Class "Redis" not found {"exception":"[object] (Error(code: 0): Class \"Redis\" not found at /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Redis/Connectors/PhpRedisConnector.php:79)
+[stacktrace]
+#0 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Redis/Connectors/PhpRedisConnector.php(33): Illuminate\\Redis\\Connectors\\PhpRedisConnector->createClient()
+#1 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Redis/Connectors/PhpRedisConnector.php(38): Illuminate\\Redis\\Connectors\\PhpRedisConnector->Illuminate\\Redis\\Connectors\\{closure}()
+#2 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Redis/RedisManager.php(110): Illuminate\\Redis\\Connectors\\PhpRedisConnector->connect()
+#3 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Redis/RedisManager.php(91): Illuminate\\Redis\\RedisManager->resolve()
+#4 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Cache/RedisStore.php(357): Illuminate\\Redis\\RedisManager->connection()
+#5 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Cache/RateLimiter.php(304): Illuminate\\Cache\\RedisStore->connection()
+#6 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Cache/RateLimiter.php(207): Illuminate\\Cache\\RateLimiter->withoutSerializationOrCompression()
+#7 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Cache/RateLimiter.php(130): Illuminate\\Cache\\RateLimiter->attempts()
+#8 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Middleware/ThrottleRequests.php(154): Illuminate\\Cache\\RateLimiter->tooManyAttempts()
+#9 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Middleware/ThrottleRequests.php(127): Illuminate\\Routing\\Middleware\\ThrottleRequests->handleRequest()
+#10 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Middleware/ThrottleRequests.php(89): Illuminate\\Routing\\Middleware\\ThrottleRequests->handleRequestUsingNamedLimiter()
+#11 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Routing\\Middleware\\ThrottleRequests->handle()
+#12 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(127): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#13 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Router.php(807): Illuminate\\Pipeline\\Pipeline->then()
+#14 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Router.php(786): Illuminate\\Routing\\Router->runRouteWithinStack()
+#15 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Router.php(750): Illuminate\\Routing\\Router->runRoute()
+#16 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Router.php(739): Illuminate\\Routing\\Router->dispatchToRoute()
+#17 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(201): Illuminate\\Routing\\Router->dispatch()
+#18 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(170): Illuminate\\Foundation\\Http\\Kernel->Illuminate\\Foundation\\Http\\{closure}()
+#19 /home/hatch/workspace/itsm-platform/backend/app/Http/Middleware/SecurityHeaders.php(8): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#20 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): App\\Http\\Middleware\\SecurityHeaders->handle()
+#21 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php(21): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#22 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/ConvertEmptyStringsToNull.php(31): Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest->handle()
+#23 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Foundation\\Http\\Middleware\\ConvertEmptyStringsToNull->handle()
+#24 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php(21): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#25 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TrimStrings.php(51): Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest->handle()
+#26 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Foundation\\Http\\Middleware\\TrimStrings->handle()
+#27 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePostSize.php(27): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#28 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Http\\Middleware\\ValidatePostSize->handle()
+#29 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestsDuringMaintenance.php(110): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#30 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Foundation\\Http\\Middleware\\PreventRequestsDuringMaintenance->handle()
+#31 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Http/Middleware/HandleCors.php(62): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#32 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Http\\Middleware\\HandleCors->handle()
+#33 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Http/Middleware/TrustProxies.php(58): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#34 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Http\\Middleware\\TrustProxies->handle()
+#35 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/InvokeDeferredCallbacks.php(22): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#36 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Foundation\\Http\\Middleware\\InvokeDeferredCallbacks->handle()
+#37 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(127): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#38 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(176): Illuminate\\Pipeline\\Pipeline->then()
+#39 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(145): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter()
+#40 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1220): Illuminate\\Foundation\\Http\\Kernel->handle()
+#41 /home/hatch/workspace/itsm-platform/backend/public/index.php(9): Illuminate\\Foundation\\Application->handleRequest()
+#42 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php(23): require_once('...')
+#43 {main}
+"} 
+[2026-12-25 21:04:26] production.ERROR: Class "Redis" not found {"exception":"[object] (Error(code: 0): Class \"Redis\" not found at /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Redis/Connectors/PhpRedisConnector.php:79)
+[stacktrace]
+#0 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Redis/Connectors/PhpRedisConnector.php(33): Illuminate\\Redis\\Connectors\\PhpRedisConnector->createClient()
+#1 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Redis/Connectors/PhpRedisConnector.php(38): Illuminate\\Redis\\Connectors\\PhpRedisConnector->Illuminate\\Redis\\Connectors\\{closure}()
+#2 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Redis/RedisManager.php(110): Illuminate\\Redis\\Connectors\\PhpRedisConnector->connect()
+#3 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Redis/RedisManager.php(91): Illuminate\\Redis\\RedisManager->resolve()
+#4 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Cache/RedisStore.php(357): Illuminate\\Redis\\RedisManager->connection()
+#5 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Cache/RateLimiter.php(304): Illuminate\\Cache\\RedisStore->connection()
+#6 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Cache/RateLimiter.php(207): Illuminate\\Cache\\RateLimiter->withoutSerializationOrCompression()
+#7 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Cache/RateLimiter.php(130): Illuminate\\Cache\\RateLimiter->attempts()
+#8 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Middleware/ThrottleRequests.php(154): Illuminate\\Cache\\RateLimiter->tooManyAttempts()
+#9 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Middleware/ThrottleRequests.php(127): Illuminate\\Routing\\Middleware\\ThrottleRequests->handleRequest()
+#10 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Middleware/ThrottleRequests.php(89): Illuminate\\Routing\\Middleware\\ThrottleRequests->handleRequestUsingNamedLimiter()
+#11 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Routing\\Middleware\\ThrottleRequests->handle()
+#12 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(127): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#13 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Router.php(807): Illuminate\\Pipeline\\Pipeline->then()
+#14 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Router.php(786): Illuminate\\Routing\\Router->runRouteWithinStack()
+#15 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Router.php(750): Illuminate\\Routing\\Router->runRoute()
+#16 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Router.php(739): Illuminate\\Routing\\Router->dispatchToRoute()
+#17 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(201): Illuminate\\Routing\\Router->dispatch()
+#18 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(170): Illuminate\\Foundation\\Http\\Kernel->Illuminate\\Foundation\\Http\\{closure}()
+#19 /home/hatch/workspace/itsm-platform/backend/app/Http/Middleware/SecurityHeaders.php(8): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#20 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): App\\Http\\Middleware\\SecurityHeaders->handle()
+#21 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php(21): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#22 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/ConvertEmptyStringsToNull.php(31): Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest->handle()
+#23 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Foundation\\Http\\Middleware\\ConvertEmptyStringsToNull->handle()
+#24 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php(21): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#25 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TrimStrings.php(51): Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest->handle()
+#26 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Foundation\\Http\\Middleware\\TrimStrings->handle()
+#27 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePostSize.php(27): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#28 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Http\\Middleware\\ValidatePostSize->handle()
+#29 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestsDuringMaintenance.php(110): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#30 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Foundation\\Http\\Middleware\\PreventRequestsDuringMaintenance->handle()
+#31 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Http/Middleware/HandleCors.php(62): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#32 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Http\\Middleware\\HandleCors->handle()
+#33 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Http/Middleware/TrustProxies.php(58): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#34 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Http\\Middleware\\TrustProxies->handle()
+#35 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/InvokeDeferredCallbacks.php(22): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#36 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Foundation\\Http\\Middleware\\InvokeDeferredCallbacks->handle()
+#37 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(127): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#38 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(176): Illuminate\\Pipeline\\Pipeline->then()
+#39 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(145): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter()
+#40 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1220): Illuminate\\Foundation\\Http\\Kernel->handle()
+#41 /home/hatch/workspace/itsm-platform/backend/public/index.php(9): Illuminate\\Foundation\\Application->handleRequest()
+#42 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php(23): require_once('...')
+#43 {main}
+"} 
+[2026-12-25 21:04:26] production.ERROR: Class "Redis" not found {"exception":"[object] (Error(code: 0): Class \"Redis\" not found at /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Redis/Connectors/PhpRedisConnector.php:79)
+[stacktrace]
+#0 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Redis/Connectors/PhpRedisConnector.php(33): Illuminate\\Redis\\Connectors\\PhpRedisConnector->createClient()
+#1 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Redis/Connectors/PhpRedisConnector.php(38): Illuminate\\Redis\\Connectors\\PhpRedisConnector->Illuminate\\Redis\\Connectors\\{closure}()
+#2 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Redis/RedisManager.php(110): Illuminate\\Redis\\Connectors\\PhpRedisConnector->connect()
+#3 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Redis/RedisManager.php(91): Illuminate\\Redis\\RedisManager->resolve()
+#4 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Cache/RedisStore.php(357): Illuminate\\Redis\\RedisManager->connection()
+#5 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Cache/RateLimiter.php(304): Illuminate\\Cache\\RedisStore->connection()
+#6 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Cache/RateLimiter.php(207): Illuminate\\Cache\\RateLimiter->withoutSerializationOrCompression()
+#7 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Cache/RateLimiter.php(130): Illuminate\\Cache\\RateLimiter->attempts()
+#8 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Middleware/ThrottleRequests.php(154): Illuminate\\Cache\\RateLimiter->tooManyAttempts()
+#9 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Middleware/ThrottleRequests.php(127): Illuminate\\Routing\\Middleware\\ThrottleRequests->handleRequest()
+#10 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Middleware/ThrottleRequests.php(89): Illuminate\\Routing\\Middleware\\ThrottleRequests->handleRequestUsingNamedLimiter()
+#11 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Routing\\Middleware\\ThrottleRequests->handle()
+#12 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(127): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#13 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Router.php(807): Illuminate\\Pipeline\\Pipeline->then()
+#14 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Router.php(786): Illuminate\\Routing\\Router->runRouteWithinStack()
+#15 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Router.php(750): Illuminate\\Routing\\Router->runRoute()
+#16 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Router.php(739): Illuminate\\Routing\\Router->dispatchToRoute()
+#17 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(201): Illuminate\\Routing\\Router->dispatch()
+#18 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(170): Illuminate\\Foundation\\Http\\Kernel->Illuminate\\Foundation\\Http\\{closure}()
+#19 /home/hatch/workspace/itsm-platform/backend/app/Http/Middleware/SecurityHeaders.php(8): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#20 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): App\\Http\\Middleware\\SecurityHeaders->handle()
+#21 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php(21): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#22 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/ConvertEmptyStringsToNull.php(31): Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest->handle()
+#23 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Foundation\\Http\\Middleware\\ConvertEmptyStringsToNull->handle()
+#24 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php(21): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#25 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TrimStrings.php(51): Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest->handle()
+#26 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Foundation\\Http\\Middleware\\TrimStrings->handle()
+#27 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePostSize.php(27): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#28 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Http\\Middleware\\ValidatePostSize->handle()
+#29 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestsDuringMaintenance.php(110): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#30 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Foundation\\Http\\Middleware\\PreventRequestsDuringMaintenance->handle()
+#31 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Http/Middleware/HandleCors.php(62): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#32 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Http\\Middleware\\HandleCors->handle()
+#33 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Http/Middleware/TrustProxies.php(58): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#34 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Http\\Middleware\\TrustProxies->handle()
+#35 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/InvokeDeferredCallbacks.php(22): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#36 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Foundation\\Http\\Middleware\\InvokeDeferredCallbacks->handle()
+#37 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(127): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#38 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(176): Illuminate\\Pipeline\\Pipeline->then()
+#39 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(145): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter()
+#40 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1220): Illuminate\\Foundation\\Http\\Kernel->handle()
+#41 /home/hatch/workspace/itsm-platform/backend/public/index.php(9): Illuminate\\Foundation\\Application->handleRequest()
+#42 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php(23): require_once('...')
+#43 {main}
+"} 
+[2026-12-25 21:04:26] production.ERROR: Class "Redis" not found {"exception":"[object] (Error(code: 0): Class \"Redis\" not found at /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Redis/Connectors/PhpRedisConnector.php:79)
+[stacktrace]
+#0 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Redis/Connectors/PhpRedisConnector.php(33): Illuminate\\Redis\\Connectors\\PhpRedisConnector->createClient()
+#1 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Redis/Connectors/PhpRedisConnector.php(38): Illuminate\\Redis\\Connectors\\PhpRedisConnector->Illuminate\\Redis\\Connectors\\{closure}()
+#2 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Redis/RedisManager.php(110): Illuminate\\Redis\\Connectors\\PhpRedisConnector->connect()
+#3 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Redis/RedisManager.php(91): Illuminate\\Redis\\RedisManager->resolve()
+#4 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Cache/RedisStore.php(357): Illuminate\\Redis\\RedisManager->connection()
+#5 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Cache/RateLimiter.php(304): Illuminate\\Cache\\RedisStore->connection()
+#6 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Cache/RateLimiter.php(207): Illuminate\\Cache\\RateLimiter->withoutSerializationOrCompression()
+#7 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Cache/RateLimiter.php(130): Illuminate\\Cache\\RateLimiter->attempts()
+#8 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Middleware/ThrottleRequests.php(154): Illuminate\\Cache\\RateLimiter->tooManyAttempts()
+#9 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Middleware/ThrottleRequests.php(127): Illuminate\\Routing\\Middleware\\ThrottleRequests->handleRequest()
+#10 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Middleware/ThrottleRequests.php(89): Illuminate\\Routing\\Middleware\\ThrottleRequests->handleRequestUsingNamedLimiter()
+#11 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Routing\\Middleware\\ThrottleRequests->handle()
+#12 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(127): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#13 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Router.php(807): Illuminate\\Pipeline\\Pipeline->then()
+#14 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Router.php(786): Illuminate\\Routing\\Router->runRouteWithinStack()
+#15 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Router.php(750): Illuminate\\Routing\\Router->runRoute()
+#16 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Router.php(739): Illuminate\\Routing\\Router->dispatchToRoute()
+#17 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(201): Illuminate\\Routing\\Router->dispatch()
+#18 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(170): Illuminate\\Foundation\\Http\\Kernel->Illuminate\\Foundation\\Http\\{closure}()
+#19 /home/hatch/workspace/itsm-platform/backend/app/Http/Middleware/SecurityHeaders.php(8): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#20 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): App\\Http\\Middleware\\SecurityHeaders->handle()
+#21 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php(21): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#22 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/ConvertEmptyStringsToNull.php(31): Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest->handle()
+#23 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Foundation\\Http\\Middleware\\ConvertEmptyStringsToNull->handle()
+#24 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php(21): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#25 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TrimStrings.php(51): Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest->handle()
+#26 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Foundation\\Http\\Middleware\\TrimStrings->handle()
+#27 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePostSize.php(27): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#28 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Http\\Middleware\\ValidatePostSize->handle()
+#29 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestsDuringMaintenance.php(110): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#30 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Foundation\\Http\\Middleware\\PreventRequestsDuringMaintenance->handle()
+#31 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Http/Middleware/HandleCors.php(62): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#32 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Http\\Middleware\\HandleCors->handle()
+#33 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Http/Middleware/TrustProxies.php(58): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#34 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Http\\Middleware\\TrustProxies->handle()
+#35 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/InvokeDeferredCallbacks.php(22): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#36 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Foundation\\Http\\Middleware\\InvokeDeferredCallbacks->handle()
+#37 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(127): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#38 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(176): Illuminate\\Pipeline\\Pipeline->then()
+#39 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(145): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter()
+#40 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1220): Illuminate\\Foundation\\Http\\Kernel->handle()
+#41 /home/hatch/workspace/itsm-platform/backend/public/index.php(9): Illuminate\\Foundation\\Application->handleRequest()
+#42 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php(23): require_once('...')
+#43 {main}
+"} 
+[2026-12-25 21:04:40] production.DEBUG: From: NorthDesk ITSM <northdesk@itsm.local>
+To: admin@itsm.local
+Subject: Reset your NorthDesk ITSM password
+MIME-Version: 1.0
+Date: Fri, 25 Dec 2026 21:04:39 +0000
+Message-ID: <56c60d6f69cef0520d1a8fdbc7c55b8f@itsm.local>
+Content-Type: multipart/alternative; boundary=vqpXR_kv
+
+--vqpXR_kv
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+NorthDesk ITSM: http://127.0.0.1:8899
+
+# Hello!
+
+We received a request to reset your password.
+
+Reset password: http://127.0.0.1:8899/reset-password?token=6eb124912ea69cb20181da7f318fd56f43e3761c0b6f54c99a12fa765dc078fd&email=admin%40itsm.local
+
+This link expires in 60 minutes. If you did not request it, ignore this email.
+
+Regards,
+NorthDesk ITSM
+
+If you're having trouble clicking the "Reset password" button, copy and paste the URL below
+into your web browser: [http://127.0.0.1:8899/reset-password?token=6eb124912ea69cb20181da7f318fd56f43e3761c0b6f54c99a12fa765dc078fd&email=admin%40itsm.local](http://127.0.0.1:8899/reset-password?token=6eb124912ea69cb20181da7f318fd56f43e3761c0b6f54c99a12fa765dc078fd&email=admin%40itsm.local)
+
+© 2026 NorthDesk ITSM. All rights reserved.
+
+--vqpXR_kv
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>NorthDesk ITSM</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<style>
+@media only screen and (max-width: 600px) {
+.inner-body {
+width: 100% !important;
+}
+
+.footer {
+width: 100% !important;
+}
+}
+
+@media only screen and (max-width: 500px) {
+.button {
+width: 100% !important;
+}
+}
+</style>
+
+</head>
+<body style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; -webkit-text-size-adjust: none; background-color: #ffffff; color: #718096; height: 100%; line-height: 1.4; margin: 0; padding: 0; width: 100% !important;">
+
+<table class="wrapper" width="100%" cellpadding="0" cellspacing="0" role="presentation" style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; -premailer-cellpadding: 0; -premailer-cellspacing: 0; -premailer-width: 100%; background-color: #edf2f7; margin: 0; padding: 0; width: 100%;">
+<tr>
+<td align="center" style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative;">
+<table class="content" width="100%" cellpadding="0" cellspacing="0" role="presentation" style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; -premailer-cellpadding: 0; -premailer-cellspacing: 0; -premailer-width: 100%; margin: 0; padding: 0; width: 100%;">
+<tr>
+<td class="header" style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; padding: 25px 0; text-align: center;">
+<a href="http://127.0.0.1:8899" style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; color: #3d4852; font-size: 19px; font-weight: bold; text-decoration: none; display: inline-block;">
+NorthDesk ITSM
+</a>
+</td>
+</tr>
+
+<!-- Email Body -->
+<tr>
+<td class="body" width="100%" cellpadding="0" cellspacing="0" style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; -premailer-cellpadding: 0; -premailer-cellspacing: 0; -premailer-width: 100%; background-color: #edf2f7; border-bottom: 1px solid #edf2f7; border-top: 1px solid #edf2f7; margin: 0; padding: 0; width: 100%; border: hidden !important;">
+<table class="inner-body" align="center" width="570" cellpadding="0" cellspacing="0" role="presentation" style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; -premailer-cellpadding: 0; -premailer-cellspacing: 0; -premailer-width: 570px; background-color: #ffffff; border-color: #e8e5ef; border-radius: 2px; border-width: 1px; box-shadow: 0 2px 0 rgba(0, 0, 150, 0.025), 2px 4px 0 rgba(0, 0, 150, 0.015); margin: 0 auto; padding: 0; width: 570px;">
+<!-- Body content -->
+<tr>
+<td class="content-cell" style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; max-width: 100vw; padding: 32px;">
+<h1 style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; color: #3d4852; font-size: 18px; font-weight: bold; margin-top: 0; text-align: left;">Hello!</h1>
+<p style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; font-size: 16px; line-height: 1.5em; margin-top: 0; text-align: left;">We received a request to reset your password.</p>
+<table class="action" align="center" width="100%" cellpadding="0" cellspacing="0" role="presentation" style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; -premailer-cellpadding: 0; -premailer-cellspacing: 0; -premailer-width: 100%; margin: 30px auto; padding: 0; text-align: center; width: 100%; float: unset;">
+<tr>
+<td align="center" style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative;">
+<table width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation" style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative;">
+<tr>
+<td align="center" style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative;">
+<table border="0" cellpadding="0" cellspacing="0" role="presentation" style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative;">
+<tr>
+<td style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative;">
+<a href="http://127.0.0.1:8899/reset-password?token=6eb124912ea69cb20181da7f318fd56f43e3761c0b6f54c99a12fa765dc078fd&amp;email=admin%40itsm.local" class="button button-primary" target="_blank" rel="noopener" style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; -webkit-text-size-adjust: none; border-radius: 4px; color: #fff; display: inline-block; overflow: hidden; text-decoration: none; background-color: #2d3748; border-bottom: 8px solid #2d3748; border-left: 18px solid #2d3748; border-right: 18px solid #2d3748; border-top: 8px solid #2d3748; word-break: break-all;">Reset password</a>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+<p style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; font-size: 16px; line-height: 1.5em; margin-top: 0; text-align: left;">This link expires in 60 minutes. If you did not request it, ignore this email.</p>
+<p style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; font-size: 16px; line-height: 1.5em; margin-top: 0; text-align: left;">Regards,<br>
+NorthDesk ITSM</p>
+
+
+<table class="subcopy" width="100%" cellpadding="0" cellspacing="0" role="presentation" style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; border-top: 1px solid #e8e5ef; margin-top: 25px; padding-top: 25px;">
+<tr>
+<td style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative;">
+<p style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; line-height: 1.5em; margin-top: 0; text-align: left; font-size: 14px;">If you're having trouble clicking the "Reset password" button, copy and paste the URL below
+into your web browser: <span class="break-all" style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; word-break: break-all;"><a href="http://127.0.0.1:8899/reset-password?token=6eb124912ea69cb20181da7f318fd56f43e3761c0b6f54c99a12fa765dc078fd&amp;email=admin%40itsm.local" style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; color: #3869d4; word-break: break-all;">http://127.0.0.1:8899/reset-password?token=6eb124912ea69cb20181da7f318fd56f43e3761c0b6f54c99a12fa765dc078fd&amp;email=admin%40itsm.local</a></span></p>
+
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+
+<tr>
+<td style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative;">
+<table class="footer" align="center" width="570" cellpadding="0" cellspacing="0" role="presentation" style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; -premailer-cellpadding: 0; -premailer-cellspacing: 0; -premailer-width: 570px; margin: 0 auto; padding: 0; text-align: center; width: 570px;">
+<tr>
+<td class="content-cell" align="center" style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; max-width: 100vw; padding: 32px;">
+<p style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; line-height: 1.5em; margin-top: 0; color: #b0adc5; font-size: 12px; text-align: center;">© 2026 NorthDesk ITSM. All rights reserved.</p>
+
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</body>
+</html>
+--vqpXR_kv--
+  
+[2026-12-25 22:06:48] testing.ERROR: Call to undefined method Laravel\Sanctum\TransientToken::delete() {"userId":1,"exception":"[object] (Error(code: 0): Call to undefined method Laravel\\Sanctum\\TransientToken::delete() at /home/hatch/workspace/itsm-platform/backend/app/Http/Controllers/Api/AuthController.php:52)
+[stacktrace]
+#0 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/ControllerDispatcher.php(47): App\\Http\\Controllers\\Api\\AuthController->logout()
+#1 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Route.php(266): Illuminate\\Routing\\ControllerDispatcher->dispatch()
+#2 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Route.php(212): Illuminate\\Routing\\Route->runController()
+#3 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Router.php(808): Illuminate\\Routing\\Route->run()
+#4 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(170): Illuminate\\Routing\\Router->Illuminate\\Routing\\{closure}()
+#5 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Middleware/SubstituteBindings.php(51): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#6 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Routing\\Middleware\\SubstituteBindings->handle()
+#7 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Middleware/ThrottleRequests.php(161): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#8 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Middleware/ThrottleRequests.php(127): Illuminate\\Routing\\Middleware\\ThrottleRequests->handleRequest()
+#9 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Middleware/ThrottleRequests.php(89): Illuminate\\Routing\\Middleware\\ThrottleRequests->handleRequestUsingNamedLimiter()
+#10 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Routing\\Middleware\\ThrottleRequests->handle()
+#11 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Auth/Middleware/Authenticate.php(64): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#12 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Auth\\Middleware\\Authenticate->handle()
+#13 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(127): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#14 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Router.php(807): Illuminate\\Pipeline\\Pipeline->then()
+#15 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Router.php(786): Illuminate\\Routing\\Router->runRouteWithinStack()
+#16 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Router.php(750): Illuminate\\Routing\\Router->runRoute()
+#17 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Router.php(739): Illuminate\\Routing\\Router->dispatchToRoute()
+#18 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(201): Illuminate\\Routing\\Router->dispatch()
+#19 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(170): Illuminate\\Foundation\\Http\\Kernel->Illuminate\\Foundation\\Http\\{closure}()
+#20 /home/hatch/workspace/itsm-platform/backend/app/Http/Middleware/SecurityHeaders.php(8): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#21 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): App\\Http\\Middleware\\SecurityHeaders->handle()
+#22 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php(21): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#23 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/ConvertEmptyStringsToNull.php(31): Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest->handle()
+#24 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Foundation\\Http\\Middleware\\ConvertEmptyStringsToNull->handle()
+#25 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php(21): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#26 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TrimStrings.php(51): Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest->handle()
+#27 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Foundation\\Http\\Middleware\\TrimStrings->handle()
+#28 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePostSize.php(27): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#29 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Http\\Middleware\\ValidatePostSize->handle()
+#30 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestsDuringMaintenance.php(110): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#31 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Foundation\\Http\\Middleware\\PreventRequestsDuringMaintenance->handle()
+#32 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Http/Middleware/HandleCors.php(62): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#33 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Http\\Middleware\\HandleCors->handle()
+#34 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Http/Middleware/TrustProxies.php(58): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#35 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Http\\Middleware\\TrustProxies->handle()
+#36 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/InvokeDeferredCallbacks.php(22): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#37 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Foundation\\Http\\Middleware\\InvokeDeferredCallbacks->handle()
+#38 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(127): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#39 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(176): Illuminate\\Pipeline\\Pipeline->then()
+#40 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(145): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter()
+#41 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/MakesHttpRequests.php(607): Illuminate\\Foundation\\Http\\Kernel->handle()
+#42 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/MakesHttpRequests.php(573): Illuminate\\Foundation\\Testing\\TestCase->call()
+#43 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/MakesHttpRequests.php(411): Illuminate\\Foundation\\Testing\\TestCase->json()
+#44 /home/hatch/workspace/itsm-platform/backend/tests/Feature/AuthTest.php(11): Illuminate\\Foundation\\Testing\\TestCase->postJson()
+#45 /home/hatch/workspace/itsm-platform/backend/vendor/pestphp/pest/src/Factories/TestCaseMethodFactory.php(110): P\\Tests\\Feature\\AuthTest->{closure}()
+#46 [internal function]: P\\Tests\\Feature\\AuthTest->Pest\\Factories\\{closure}()
+#47 /home/hatch/workspace/itsm-platform/backend/vendor/pestphp/pest/src/Concerns/Testable.php(339): call_user_func_array()
+#48 /home/hatch/workspace/itsm-platform/backend/vendor/pestphp/pest/src/Support/ExceptionTrace.php(26): P\\Tests\\Feature\\AuthTest->Pest\\Concerns\\{closure}()
+#49 /home/hatch/workspace/itsm-platform/backend/vendor/pestphp/pest/src/Concerns/Testable.php(339): Pest\\Support\\ExceptionTrace::ensure()
+#50 /home/hatch/workspace/itsm-platform/backend/vendor/pestphp/pest/src/Concerns/Testable.php(256): P\\Tests\\Feature\\AuthTest->__callClosure()
+#51 /home/hatch/workspace/itsm-platform/backend/vendor/pestphp/pest/src/Factories/TestCaseFactory.php(197) : eval()'d code(26): P\\Tests\\Feature\\AuthTest->__runTest()
+#52 /home/hatch/workspace/itsm-platform/backend/vendor/phpunit/phpunit/src/Framework/TestCase.php(1548): P\\Tests\\Feature\\AuthTest->__pest_evaluable_it_logs_in__returns_the_user__and_logs_out()
+#53 /home/hatch/workspace/itsm-platform/backend/vendor/phpunit/phpunit/src/Framework/TestCase.php(686): PHPUnit\\Framework\\TestCase->runTest()
+#54 /home/hatch/workspace/itsm-platform/backend/vendor/phpunit/phpunit/src/Framework/TestRunner.php(106): PHPUnit\\Framework\\TestCase->runBare()
+#55 /home/hatch/workspace/itsm-platform/backend/vendor/phpunit/phpunit/src/Framework/TestCase.php(516): PHPUnit\\Framework\\TestRunner->run()
+#56 /home/hatch/workspace/itsm-platform/backend/vendor/phpunit/phpunit/src/Framework/TestSuite.php(374): PHPUnit\\Framework\\TestCase->run()
+#57 /home/hatch/workspace/itsm-platform/backend/vendor/phpunit/phpunit/src/Framework/TestSuite.php(374): PHPUnit\\Framework\\TestSuite->run()
+#58 /home/hatch/workspace/itsm-platform/backend/vendor/phpunit/phpunit/src/Framework/TestSuite.php(374): PHPUnit\\Framework\\TestSuite->run()
+#59 /home/hatch/workspace/itsm-platform/backend/vendor/phpunit/phpunit/src/TextUI/TestRunner.php(64): PHPUnit\\Framework\\TestSuite->run()
+#60 /home/hatch/workspace/itsm-platform/backend/vendor/phpunit/phpunit/src/TextUI/Application.php(204): PHPUnit\\TextUI\\TestRunner->run()
+#61 /home/hatch/workspace/itsm-platform/backend/vendor/pestphp/pest/src/Kernel.php(103): PHPUnit\\TextUI\\Application->run()
+#62 /home/hatch/workspace/itsm-platform/backend/vendor/pestphp/pest/bin/pest(91): Pest\\Kernel->handle()
+#63 /home/hatch/workspace/itsm-platform/backend/vendor/pestphp/pest/bin/pest(99): {closure}()
+#64 {main}
+"} 
+[2026-12-25 22:06:52] testing.ERROR: Call to undefined method Laravel\Sanctum\TransientToken::delete() {"userId":1,"exception":"[object] (Error(code: 0): Call to undefined method Laravel\\Sanctum\\TransientToken::delete() at /home/hatch/workspace/itsm-platform/backend/app/Http/Controllers/Api/AuthController.php:52)
+[stacktrace]
+#0 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/ControllerDispatcher.php(47): App\\Http\\Controllers\\Api\\AuthController->logout()
+#1 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Route.php(266): Illuminate\\Routing\\ControllerDispatcher->dispatch()
+#2 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Route.php(212): Illuminate\\Routing\\Route->runController()
+#3 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Router.php(808): Illuminate\\Routing\\Route->run()
+#4 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(170): Illuminate\\Routing\\Router->Illuminate\\Routing\\{closure}()
+#5 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Middleware/SubstituteBindings.php(51): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#6 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Routing\\Middleware\\SubstituteBindings->handle()
+#7 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Middleware/ThrottleRequests.php(161): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#8 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Middleware/ThrottleRequests.php(127): Illuminate\\Routing\\Middleware\\ThrottleRequests->handleRequest()
+#9 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Middleware/ThrottleRequests.php(89): Illuminate\\Routing\\Middleware\\ThrottleRequests->handleRequestUsingNamedLimiter()
+#10 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Routing\\Middleware\\ThrottleRequests->handle()
+#11 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Auth/Middleware/Authenticate.php(64): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#12 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Auth\\Middleware\\Authenticate->handle()
+#13 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(127): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#14 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Router.php(807): Illuminate\\Pipeline\\Pipeline->then()
+#15 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Router.php(786): Illuminate\\Routing\\Router->runRouteWithinStack()
+#16 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Router.php(750): Illuminate\\Routing\\Router->runRoute()
+#17 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Routing/Router.php(739): Illuminate\\Routing\\Router->dispatchToRoute()
+#18 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(201): Illuminate\\Routing\\Router->dispatch()
+#19 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(170): Illuminate\\Foundation\\Http\\Kernel->Illuminate\\Foundation\\Http\\{closure}()
+#20 /home/hatch/workspace/itsm-platform/backend/app/Http/Middleware/SecurityHeaders.php(8): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#21 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): App\\Http\\Middleware\\SecurityHeaders->handle()
+#22 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php(21): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#23 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/ConvertEmptyStringsToNull.php(31): Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest->handle()
+#24 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Foundation\\Http\\Middleware\\ConvertEmptyStringsToNull->handle()
+#25 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php(21): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#26 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TrimStrings.php(51): Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest->handle()
+#27 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Foundation\\Http\\Middleware\\TrimStrings->handle()
+#28 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePostSize.php(27): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#29 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Http\\Middleware\\ValidatePostSize->handle()
+#30 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestsDuringMaintenance.php(110): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#31 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Foundation\\Http\\Middleware\\PreventRequestsDuringMaintenance->handle()
+#32 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Http/Middleware/HandleCors.php(62): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#33 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Http\\Middleware\\HandleCors->handle()
+#34 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Http/Middleware/TrustProxies.php(58): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#35 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Http\\Middleware\\TrustProxies->handle()
+#36 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/InvokeDeferredCallbacks.php(22): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#37 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(209): Illuminate\\Foundation\\Http\\Middleware\\InvokeDeferredCallbacks->handle()
+#38 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(127): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}()
+#39 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(176): Illuminate\\Pipeline\\Pipeline->then()
+#40 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(145): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter()
+#41 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/MakesHttpRequests.php(607): Illuminate\\Foundation\\Http\\Kernel->handle()
+#42 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/MakesHttpRequests.php(573): Illuminate\\Foundation\\Testing\\TestCase->call()
+#43 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/MakesHttpRequests.php(411): Illuminate\\Foundation\\Testing\\TestCase->json()
+#44 /home/hatch/workspace/itsm-platform/backend/tests/Feature/AuthTest.php(11): Illuminate\\Foundation\\Testing\\TestCase->postJson()
+#45 /home/hatch/workspace/itsm-platform/backend/vendor/pestphp/pest/src/Factories/TestCaseMethodFactory.php(110): P\\Tests\\Feature\\AuthTest->{closure}()
+#46 [internal function]: P\\Tests\\Feature\\AuthTest->Pest\\Factories\\{closure}()
+#47 /home/hatch/workspace/itsm-platform/backend/vendor/pestphp/pest/src/Concerns/Testable.php(339): call_user_func_array()
+#48 /home/hatch/workspace/itsm-platform/backend/vendor/pestphp/pest/src/Support/ExceptionTrace.php(26): P\\Tests\\Feature\\AuthTest->Pest\\Concerns\\{closure}()
+#49 /home/hatch/workspace/itsm-platform/backend/vendor/pestphp/pest/src/Concerns/Testable.php(339): Pest\\Support\\ExceptionTrace::ensure()
+#50 /home/hatch/workspace/itsm-platform/backend/vendor/pestphp/pest/src/Concerns/Testable.php(256): P\\Tests\\Feature\\AuthTest->__callClosure()
+#51 /home/hatch/workspace/itsm-platform/backend/vendor/pestphp/pest/src/Factories/TestCaseFactory.php(197) : eval()'d code(26): P\\Tests\\Feature\\AuthTest->__runTest()
+#52 /home/hatch/workspace/itsm-platform/backend/vendor/phpunit/phpunit/src/Framework/TestCase.php(1548): P\\Tests\\Feature\\AuthTest->__pest_evaluable_it_logs_in__returns_the_user__and_logs_out()
+#53 /home/hatch/workspace/itsm-platform/backend/vendor/phpunit/phpunit/src/Framework/TestCase.php(686): PHPUnit\\Framework\\TestCase->runTest()
+#54 /home/hatch/workspace/itsm-platform/backend/vendor/phpunit/phpunit/src/Framework/TestRunner.php(106): PHPUnit\\Framework\\TestCase->runBare()
+#55 /home/hatch/workspace/itsm-platform/backend/vendor/phpunit/phpunit/src/Framework/TestCase.php(516): PHPUnit\\Framework\\TestRunner->run()
+#56 /home/hatch/workspace/itsm-platform/backend/vendor/phpunit/phpunit/src/Framework/TestSuite.php(374): PHPUnit\\Framework\\TestCase->run()
+#57 /home/hatch/workspace/itsm-platform/backend/vendor/phpunit/phpunit/src/Framework/TestSuite.php(374): PHPUnit\\Framework\\TestSuite->run()
+#58 /home/hatch/workspace/itsm-platform/backend/vendor/phpunit/phpunit/src/Framework/TestSuite.php(374): PHPUnit\\Framework\\TestSuite->run()
+#59 /home/hatch/workspace/itsm-platform/backend/vendor/phpunit/phpunit/src/TextUI/TestRunner.php(64): PHPUnit\\Framework\\TestSuite->run()
+#60 /home/hatch/workspace/itsm-platform/backend/vendor/phpunit/phpunit/src/TextUI/Application.php(204): PHPUnit\\TextUI\\TestRunner->run()
+#61 /home/hatch/workspace/itsm-platform/backend/vendor/pestphp/pest/src/Kernel.php(103): PHPUnit\\TextUI\\Application->run()
+#62 /home/hatch/workspace/itsm-platform/backend/vendor/pestphp/pest/bin/pest(91): Pest\\Kernel->handle()
+#63 /home/hatch/workspace/itsm-platform/backend/vendor/pestphp/pest/bin/pest(99): {closure}()
+#64 {main}
+"} 
+[2026-12-25 22:32:19] production.ERROR: Class "NotificationController" does not exist {"exception":"[object] (ReflectionException(code: -1): Class \"NotificationController\" does not exist at /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Console/RouteListCommand.php:235)
+[stacktrace]
+#0 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Console/RouteListCommand.php(235): ReflectionClass->__construct()
+#1 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Console/RouteListCommand.php(149): Illuminate\\Foundation\\Console\\RouteListCommand->isVendorRoute()
+#2 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Console/RouteListCommand.php(118): Illuminate\\Foundation\\Console\\RouteListCommand->getRouteInformation()
+#3 [internal function]: Illuminate\\Foundation\\Console\\RouteListCommand->Illuminate\\Foundation\\Console\\{closure}()
+#4 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Collections/Arr.php(609): array_map()
+#5 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Collections/Collection.php(799): Illuminate\\Support\\Arr::map()
+#6 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Console/RouteListCommand.php(117): Illuminate\\Support\\Collection->map()
+#7 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Console/RouteListCommand.php(103): Illuminate\\Foundation\\Console\\RouteListCommand->getRoutes()
+#8 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): Illuminate\\Foundation\\Console\\RouteListCommand->handle()
+#9 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Container/Util.php(43): Illuminate\\Container\\BoundMethod::Illuminate\\Container\\{closure}()
+#10 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(95): Illuminate\\Container\\Util::unwrapIfClosure()
+#11 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(35): Illuminate\\Container\\BoundMethod::callBoundMethod()
+#12 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Container/Container.php(696): Illuminate\\Container\\BoundMethod::call()
+#13 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Console/Command.php(213): Illuminate\\Container\\Container->call()
+#14 /home/hatch/workspace/itsm-platform/backend/vendor/symfony/console/Command/Command.php(341): Illuminate\\Console\\Command->execute()
+#15 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Console/Command.php(182): Symfony\\Component\\Console\\Command\\Command->run()
+#16 /home/hatch/workspace/itsm-platform/backend/vendor/symfony/console/Application.php(1127): Illuminate\\Console\\Command->run()
+#17 /home/hatch/workspace/itsm-platform/backend/vendor/symfony/console/Application.php(357): Symfony\\Component\\Console\\Application->doRunCommand()
+#18 /home/hatch/workspace/itsm-platform/backend/vendor/symfony/console/Application.php(196): Symfony\\Component\\Console\\Application->doRun()
+#19 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(202): Symfony\\Component\\Console\\Application->run()
+#20 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1235): Illuminate\\Foundation\\Console\\Kernel->handle()
+#21 /home/hatch/workspace/itsm-platform/backend/artisan(6): Illuminate\\Foundation\\Application->handleCommand()
+#22 {main}
+"} 
+[2026-12-25 22:32:22] production.ERROR: Class "NotificationController" does not exist {"exception":"[object] (ReflectionException(code: -1): Class \"NotificationController\" does not exist at /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Console/RouteListCommand.php:235)
+[stacktrace]
+#0 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Console/RouteListCommand.php(235): ReflectionClass->__construct()
+#1 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Console/RouteListCommand.php(149): Illuminate\\Foundation\\Console\\RouteListCommand->isVendorRoute()
+#2 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Console/RouteListCommand.php(118): Illuminate\\Foundation\\Console\\RouteListCommand->getRouteInformation()
+#3 [internal function]: Illuminate\\Foundation\\Console\\RouteListCommand->Illuminate\\Foundation\\Console\\{closure}()
+#4 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Collections/Arr.php(609): array_map()
+#5 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Collections/Collection.php(799): Illuminate\\Support\\Arr::map()
+#6 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Console/RouteListCommand.php(117): Illuminate\\Support\\Collection->map()
+#7 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Console/RouteListCommand.php(103): Illuminate\\Foundation\\Console\\RouteListCommand->getRoutes()
+#8 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): Illuminate\\Foundation\\Console\\RouteListCommand->handle()
+#9 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Container/Util.php(43): Illuminate\\Container\\BoundMethod::Illuminate\\Container\\{closure}()
+#10 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(95): Illuminate\\Container\\Util::unwrapIfClosure()
+#11 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(35): Illuminate\\Container\\BoundMethod::callBoundMethod()
+#12 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Container/Container.php(696): Illuminate\\Container\\BoundMethod::call()
+#13 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Console/Command.php(213): Illuminate\\Container\\Container->call()
+#14 /home/hatch/workspace/itsm-platform/backend/vendor/symfony/console/Command/Command.php(341): Illuminate\\Console\\Command->execute()
+#15 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Console/Command.php(182): Symfony\\Component\\Console\\Command\\Command->run()
+#16 /home/hatch/workspace/itsm-platform/backend/vendor/symfony/console/Application.php(1127): Illuminate\\Console\\Command->run()
+#17 /home/hatch/workspace/itsm-platform/backend/vendor/symfony/console/Application.php(357): Symfony\\Component\\Console\\Application->doRunCommand()
+#18 /home/hatch/workspace/itsm-platform/backend/vendor/symfony/console/Application.php(196): Symfony\\Component\\Console\\Application->doRun()
+#19 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(202): Symfony\\Component\\Console\\Application->run()
+#20 /home/hatch/workspace/itsm-platform/backend/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1235): Illuminate\\Foundation\\Console\\Kernel->handle()
+#21 /home/hatch/workspace/itsm-platform/backend/artisan(6): Illuminate\\Foundation\\Application->handleCommand()
+#22 {main}
+"} 
