@@ -1,0 +1,45 @@
+import { useState } from 'react'
+import Champ from './Champ'
+
+/** Formulaire commun à la connexion et à l'inscription. */
+export default function FormulaireAuth({ titre, champs, bouton, onEnvoyer, children }) {
+  const [erreur, setErreur] = useState(null)
+  const [envoi, setEnvoi] = useState(false)
+
+  async function envoyer(event) {
+    event.preventDefault()
+    const donnees = Object.fromEntries(new FormData(event.currentTarget))
+    setErreur(null)
+    setEnvoi(true)
+    try {
+      await onEnvoyer(donnees)
+    } catch (e) {
+      setErreur(e)
+      setEnvoi(false)
+    }
+  }
+
+  const erreurs = erreur?.champs ?? {}
+  const sansChamp = erreur && Object.keys(erreurs).length === 0
+
+  return (
+    <main className="auth">
+      <p className="marque">Helpdesk Ticket Manager</p>
+      <h1>{titre}</h1>
+      <form onSubmit={envoyer}>
+        {sansChamp && (
+          <p className="alerte" role="alert">
+            {erreur.message}
+          </p>
+        )}
+        {champs.map((champ) => (
+          <Champ key={champ.name} required erreur={erreurs[champ.name]} {...champ} />
+        ))}
+        <button type="submit" disabled={envoi}>
+          {envoi ? 'Envoi…' : bouton}
+        </button>
+      </form>
+      <p>{children}</p>
+    </main>
+  )
+}

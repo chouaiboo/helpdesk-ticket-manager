@@ -124,6 +124,7 @@ stateDiagram-v2
     EnCours --> Resolu: solution appliquée
     Resolu --> Ferme: validation client
     Resolu --> EnCours: réouverture N2
+    Ferme --> EnCours: réouverture N2
 ```
 
 ---
