@@ -28,6 +28,14 @@ export function libelleAction(de, vers) {
 const formatDate = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'short', timeStyle: 'short' })
 export const dateHeure = (iso) => formatDate.format(new Date(iso))
 
+/** Dans une liste : l'heure pour aujourd'hui, sinon le jour. */
+export function dateCourte(iso) {
+  const date = new Date(iso)
+  return date.toDateString() === new Date().toDateString()
+    ? date.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })
+    : date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })
+}
+
 function duree(ms) {
   const minutes = Math.floor(Math.abs(ms) / 60000)
   const jours = Math.floor(minutes / 1440)
@@ -42,4 +50,10 @@ export function texteSla(ticket) {
   if (ticket.resolu_le) return ticket.sla_depasse ? 'Dépassé' : 'Respecté'
   const reste = new Date(ticket.sla_echeance) - Date.now()
   return reste < 0 ? `Retard ${duree(reste)}` : `Reste ${duree(reste)}`
+}
+
+/** Part du délai SLA déjà utilisée, en pourcentage. */
+export function delaiUtilise(ticket) {
+  const debut = new Date(ticket.cree_le)
+  return (100 * (Date.now() - debut)) / (new Date(ticket.sla_echeance) - debut)
 }

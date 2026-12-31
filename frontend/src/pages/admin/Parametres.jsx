@@ -77,7 +77,7 @@ export default function Parametres() {
   )
 }
 
-/** Un champ avec son bouton. Le bouton s'active seulement si la valeur a changé. */
+/** Un champ avec son bouton. "Enregistrer" apparaît seulement si la valeur a changé. */
 function LigneEditable({ label, labelCache, nom, valeur, bouton = 'Enregistrer', onEnregistrer, onSupprimer, ...input }) {
   const [texte, setTexte] = useState(String(valeur))
   const [enregistre, setEnregistre] = useState(String(valeur))
@@ -115,9 +115,9 @@ function LigneEditable({ label, labelCache, nom, valeur, bouton = 'Enregistrer',
         <span className={labelCache ? 'cache' : undefined}>{label}</span>
         <input required value={texte} onChange={(event) => setTexte(event.target.value)} {...input} />
       </label>
-      <button className="secondaire" disabled={envoi || !texte.trim() || texte === enregistre}>
-        {bouton}
-      </button>
+      {(bouton !== 'Enregistrer' || texte !== enregistre) && (
+        <button disabled={envoi || !texte.trim()}>{bouton}</button>
+      )}
       {onSupprimer && (
         <button
           type="button"

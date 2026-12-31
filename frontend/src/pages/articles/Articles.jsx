@@ -21,17 +21,22 @@ export default function Articles() {
       </div>
 
       <form
-        className="filtres"
+        className="recherche seule"
         onSubmit={(event) => {
           event.preventDefault()
           const texte = new FormData(event.currentTarget).get('recherche').trim()
           setParams(texte ? { recherche: texte } : {})
         }}
       >
-        <label>
-          Titre ou solution
-          <input key={recherche} type="search" name="recherche" maxLength={100} defaultValue={recherche} />
-        </label>
+        <input
+          key={recherche}
+          type="search"
+          name="recherche"
+          maxLength={100}
+          aria-label="Titre ou solution"
+          placeholder="Titre ou solution"
+          defaultValue={recherche}
+        />
         <button className="secondaire">Rechercher</button>
       </form>
 

@@ -3,6 +3,7 @@ import { api } from '../../api'
 import { ROLES, useAuth } from '../../auth'
 import Champ from '../../components/Champ'
 import Chargement from '../../components/Chargement'
+import { Initiales } from '../../components/Etiquettes'
 import { useApi } from '../../useApi'
 
 export default function Utilisateurs() {
@@ -64,7 +65,12 @@ export default function Utilisateurs() {
         <tbody>
           {data.map((u) => (
             <tr key={u.id}>
-              <td>{u.name}</td>
+              <td>
+                <span className="personne">
+                  <Initiales nom={u.name} />
+                  {u.name}
+                </span>
+              </td>
               <td>{u.email}</td>
               <td>{ROLES[u.role]}</td>
               <td className="boutons">

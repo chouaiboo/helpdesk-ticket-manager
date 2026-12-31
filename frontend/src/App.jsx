@@ -12,7 +12,7 @@ import Inscription from './pages/Inscription'
 import ModifierTicket from './pages/ModifierTicket'
 import NouveauTicket from './pages/NouveauTicket'
 import Ticket from './pages/Ticket'
-import Tickets from './pages/Tickets'
+import Tickets, { AucunTicket } from './pages/Tickets'
 
 export default function App() {
   const { user } = useAuth()
@@ -32,10 +32,12 @@ export default function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<Accueil />} />
-        <Route path="tickets" element={<Tickets />} />
-        {user.role === 'demandeur' && <Route path="tickets/nouveau" element={<NouveauTicket />} />}
-        <Route path="tickets/:id" element={<Ticket />} />
-        <Route path="tickets/:id/modifier" element={<ModifierTicket />} />
+        <Route path="tickets" element={<Tickets />}>
+          <Route index element={<AucunTicket />} />
+          {user.role === 'demandeur' && <Route path="nouveau" element={<NouveauTicket />} />}
+          <Route path=":id" element={<Ticket />} />
+          <Route path=":id/modifier" element={<ModifierTicket />} />
+        </Route>
         {user.role !== 'demandeur' && (
           <>
             <Route path="articles" element={<Articles />} />

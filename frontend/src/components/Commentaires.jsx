@@ -5,6 +5,7 @@ import { dateHeure } from '../tickets'
 import { useApi } from '../useApi'
 import Champ from './Champ'
 import Chargement from './Chargement'
+import { Initiales } from './Etiquettes'
 
 export default function Commentaires({ ticket, signal, onEnvoye }) {
   const { user } = useAuth()
@@ -44,6 +45,7 @@ export default function Commentaires({ ticket, signal, onEnvoye }) {
         <ol className="commentaires">
           {data.map((c) => (
             <li key={c.id} className={c.type}>
+              <Initiales nom={c.auteur.name} />
               <header>
                 <strong>{c.auteur.name}</strong> <span className="doux">{ROLES[c.auteur.role]}</span>
                 {c.type === 'interne' && <span className="marque-interne">Note interne</span>}
@@ -56,7 +58,7 @@ export default function Commentaires({ ticket, signal, onEnvoye }) {
       )}
 
       {ticket.actions.commenter && (
-        <form onSubmit={envoyer}>
+        <form className="reponse" onSubmit={envoyer}>
           <Champ
             as="textarea"
             label="Votre message"

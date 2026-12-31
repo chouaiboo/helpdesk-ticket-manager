@@ -1,37 +1,53 @@
-import { Link, NavLink, Outlet } from 'react-router'
+import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import { ROLES, useAuth } from '../auth'
+import Icone from './Icone'
+import Marque from './Marque'
 
 export default function Layout() {
   const { user, deconnexion } = useAuth()
+  // La boîte de tickets prend toute la largeur, avec un menu réduit aux icônes
+  const pleinePage = useLocation().pathname.startsWith('/tickets')
+
+  const menu = [
+    ['/', 'tableau', 'Tableau de bord'],
+    ['/tickets', 'tickets', 'Tickets'],
+    ...(user.role !== 'demandeur' ? [['/articles', 'articles', 'Base de connaissances']] : []),
+    ...(user.role === 'admin'
+      ? [
+          ['/utilisateurs', 'utilisateurs', 'Utilisateurs'],
+          ['/parametres', 'parametres', 'Paramètres'],
+        ]
+      : []),
+  ]
+
   return (
-    <>
-      <header className="entete">
-        <Link to="/" className="marque">
-          Helpdesk
+    <div className={pleinePage ? 'cadre pleine-page' : 'cadre'}>
+      <header className="barre-laterale">
+        <Link to="/" className="accueil">
+          <Marque />
         </Link>
         <nav aria-label="Menu principal">
-          <NavLink to="/">Tableau de bord</NavLink>
-          <NavLink to="/tickets">Tickets</NavLink>
-          {user.role !== 'demandeur' && <NavLink to="/articles">Base de connaissances</NavLink>}
-          {user.role === 'admin' && (
-            <>
-              <NavLink to="/utilisateurs">Utilisateurs</NavLink>
-              <NavLink to="/parametres">Paramètres</NavLink>
-            </>
-          )}
+          {menu.map(([lien, icone, nom]) => (
+            <NavLink key={lien} to={lien} title={pleinePage ? nom : undefined}>
+              <Icone nom={icone} />
+              <span>{nom}</span>
+            </NavLink>
+          ))}
         </nav>
         <div className="compte">
-          <span>
-            {user.name} <small>{ROLES[user.role]}</small>
-          </span>
-          <button className="secondaire" onClick={deconnexion}>
-            Se déconnecter
+          <div>
+            <strong>{user.name}</strong>
+            <span>{ROLES[user.role]}</span>
+          </div>
+          <button onClick={deconnexion} title={pleinePage ? `Se déconnecter (${user.name})` : undefined}>
+            <Icone nom="sortir" />
+            <span>Se déconnecter</span>
           </button>
         </div>
       </header>
       <main className="contenu">
         <Outlet />
       </main>
-    </>
+    </div>
   )
 }

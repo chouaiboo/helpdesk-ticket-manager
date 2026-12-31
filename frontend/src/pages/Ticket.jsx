@@ -1,10 +1,11 @@
 import { useState } from 'react'
-import { Link, useParams } from 'react-router'
+import { Link, useLocation, useOutletContext, useParams } from 'react-router'
 import ActionsTicket from '../components/ActionsTicket'
+import AffectationTicket from '../components/AffectationTicket'
 import ArticleTicket from '../components/ArticleTicket'
 import Chargement from '../components/Chargement'
 import Commentaires from '../components/Commentaires'
-import { Priorite, Sla, Statut } from '../components/Etiquettes'
+import { Parcours, Priorite, Sla } from '../components/Etiquettes'
 import { dateHeure } from '../tickets'
 import { useApi } from '../useApi'
 
@@ -15,8 +16,15 @@ const Info = ({ nom, children }) => (
   </div>
 )
 
-export default function Ticket() {
+/** key : un message en cours d'écriture ne passe jamais d'un ticket à l'autre. */
+export default function PageTicket() {
   const { id } = useParams()
+  return <Ticket key={id} id={id} />
+}
+
+function Ticket({ id }) {
+  const { search } = useLocation()
+  const actualiserListe = useOutletContext()
   const { data: ticket, erreur, recharger } = useApi(`/tickets/${id}`)
   // Change après une action : les échanges se rechargent (l'escalade ajoute une note)
   const [version, setVersion] = useState(0)
@@ -24,40 +32,55 @@ export default function Ticket() {
   if (!ticket) {
     return (
       <>
-        <Link to="/tickets">Retour aux tickets</Link>
+        <Link className="retour" to={{ pathname: '/tickets', search }}>
+          Retour aux tickets
+        </Link>
         <Chargement erreur={erreur} onReessayer={recharger} />
       </>
     )
   }
 
+  const apresAction = () => {
+    recharger()
+    actualiserListe()
+    setVersion((v) => v + 1)
+  }
+
   return (
     <>
-      <Link to="/tickets">Retour aux tickets</Link>
-      <h1>
-        {ticket.titre} <span className="doux">n° {ticket.id}</span>
-      </h1>
+      <Link className="retour" to={{ pathname: '/tickets', search }}>
+        Retour aux tickets
+      </Link>
+      <header className="billet">
+        <div className="souche">
+          <span>n° {ticket.id}</span>
+          <Priorite priorite={ticket.priorite} />
+        </div>
+        <div className="billet-corps">
+          <h1>{ticket.titre}</h1>
+          <Parcours statut={ticket.statut} />
+        </div>
+      </header>
+      <ActionsTicket ticket={ticket} onChange={apresAction} onSupprime={actualiserListe} />
+
       <div className="detail">
         <div>
+          <h2>Description</h2>
           <p className="description">{ticket.description}</p>
-          <Commentaires signal={version} ticket={ticket} onEnvoye={recharger} />
-        </div>
-        <aside>
-          <ActionsTicket
+          <Commentaires
+            signal={version}
             ticket={ticket}
-            onChange={() => {
+            onEnvoye={() => {
               recharger()
-              setVersion((v) => v + 1)
+              actualiserListe()
             }}
           />
+        </div>
+        <aside>
+          <AffectationTicket ticket={ticket} onChange={apresAction} />
           <ArticleTicket ticket={ticket} onChange={recharger} />
           <dl>
-            <Info nom="Statut">
-              <Statut statut={ticket.statut} />
-            </Info>
-            <Info nom="Priorité">
-              <Priorite priorite={ticket.priorite} />
-            </Info>
-            <Info nom="SLA">
+            <Info nom="Délai SLA">
               <Sla ticket={ticket} />
             </Info>
             <Info nom="Échéance">{dateHeure(ticket.sla_echeance)}</Info>
